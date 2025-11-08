@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Django Calculator</title>
+    <style>
+        body {
+        font-family: Arial; 
+        text-align: center; 
+        margin-top: 50px;
+        }
+        form {
+        display: inline-block; 
+        padding: 20px; border: 
+        1px solid #ccc; 
+        border-radius: 10px;
+        }
+        input, select, button {
+        margin: 10px; 
+        padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧮 Django Calculator</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="num1" placeholder="Enter first number" required><br>
+        <input type="text" name="num2" placeholder="Enter second number" required><br>
+
+        <select name="operation">
+            <option value="add">Addition (+)</option>
+            <option value="sub">Subtraction (-)</option>
+            <option value="mul">Multiplication (×)</option>
+            <option value="div">Division (÷)</option>
+        </select><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result %}
+        <h2>Result: {{ result }}</h2>
+    {% endif %}
+</body>
+</html>
